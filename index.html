@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerTrack - Your Career Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>✦ CareerTrack</h2>
+    <p>Your Career Companion</p>
+</header>
+
+<!-- WELCOME PAGE -->
+<section id="welcome" class="welcome">
+    <h1>Manage Your Career</h1>
+    <p>
+        Track job applications and stay prepared<br>
+        for your upcoming interviews.
+    </p>
+    <button onclick="showPage('dashboard')">Get Started →</button>
+</section>
+
+<!-- DASHBOARD -->
+<main id="dashboard" class="container hidden">
+    <h1>Dashboard</h1>
+    <p>Manage your applications and interview schedule.</p>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>Total Applications</h3>
+            <h1 id="total">0</h1>
+        </div>
+
+        <div class="stat">
+            <h3>Upcoming Interviews</h3>
+            <h1 id="totalInterviews">0</h1>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h2>💼 Job Applications</h2>
+            <p>Save jobs you have applied for.</p>
+            <button onclick="showPage('addJob')">Add Application +</button>
+        </div>
+
+        <div class="card">
+            <h2>📅 Interview Scheduler</h2>
+            <p>Set and manage interview dates.</p>
+            <button onclick="showPage('addInterview')">Set Interview Date +</button>
+        </div>
+
+        <div class="card">
+            <h2>📋 My Applications</h2>
+            <p>View your applied companies and roles.</p>
+            <button onclick="showPage('applications')">View Applications →</button>
+        </div>
+
+        <div class="card">
+            <h2>🗓 My Interviews</h2>
+            <p>View your scheduled interview details.</p>
+            <button onclick="showPage('interviews')">View Interviews →</button>
+        </div>
+    </div>
+</main>
+
+<!-- ADD JOB APPLICATION -->
+<section id="addJob" class="container hidden">
+    <h1>Add Job Application</h1>
+
+    <form id="jobForm" autocomplete="off">
+        <label>Company Name</label>
+        <input
+            id="company"
+            type="text"
+            placeholder="Enter company name"
+            autocomplete="new-password"
+            required
+        >
+
+        <label>Job Role</label>
+        <input
+            id="role"
+            type="text"
+            placeholder="Enter job role"
+            autocomplete="new-password"
+            required
+        >
+
+        <label>Application Date</label>
+        <input id="appDate" type="date" required>
+
+        <label>Application Status</label>
+        <select id="status">
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Selected">Selected</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+
+        <button type="submit">Save Application</button>
+        <button type="button" class="back" onclick="showPage('dashboard')">
+            Back
+        </button>
+    </form>
+</section>
+
+<!-- MY APPLICATIONS -->
+<section id="applications" class="container hidden">
+    <h1>My Applications</h1>
+    <p>Your applied companies and job roles.</p>
+
+    <div id="jobList"></div>
+
+    <button class="back" onclick="showPage('dashboard')">
+        Back to Dashboard
+    </button>
+</section>
+
+<!-- INTERVIEW SCHEDULER -->
+<section id="addInterview" class="container hidden">
+    <h1>Schedule Interview</h1>
+
+    <form id="interviewForm" autocomplete="off">
+        <label>Company Name</label>
+        <input
+            id="interviewCompany"
+            type="text"
+            placeholder="Enter company name"
+            autocomplete="new-password"
+            required
+        >
+
+        <label>Job Role</label>
+        <input
+            id="interviewRole"
+            type="text"
+            placeholder="Enter job role"
+            autocomplete="new-password"
+            required
+        >
+
+        <label>Interview Date</label>
+        <input id="interviewDate" type="date" required>
+
+        <label>Interview Time</label>
+        <div class="time-inputs">
+            <select id="interviewHour" required>
+                <option value="">Hour</option>
+                <option value="01">01</option>
+                <option value="02">02</option>
+                <option value="03">03</option>
+                <option value="04">04</option>
+                <option value="05">05</option>
+                <option value="06">06</option>
+                <option value="07">07</option>
+                <option value="08">08</option>
+                <option value="09">09</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+            </select>
+
+            <select id="interviewMinute" required>
+                <option value="">Minute</option>
+                <option value="00">00</option>
+                <option value="05">05</option>
+                <option value="10">10</option>
+                <option value="15">15</option>
+                <option value="20">20</option>
+                <option value="25">25</option>
+                <option value="30">30</option>
+                <option value="35">35</option>
+                <option value="40">40</option>
+                <option value="45">45</option>
+                <option value="50">50</option>
+                <option value="55">55</option>
+            </select>
+
+            <select id="interviewPeriod" required>
+                <option value="">AM/PM</option>
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+            </select>
+        </div>
+
+        <label>Interview Type</label>
+        <select id="interviewType">
+            <option value="Online">Online</option>
+            <option value="Offline">Offline</option>
+            <option value="Phone">Phone</option>
+        </select>
+
+        <button type="submit">Save Interview</button>
+        <button type="button" class="back" onclick="showPage('dashboard')">
+            Back
+        </button>
+    </form>
+</section>
+
+<!-- MY INTERVIEWS -->
+<section id="interviews" class="container hidden">
+    <h1>My Interviews</h1>
+    <p>Your scheduled interview details.</p>
+
+    <div id="todayAlert" class="hidden"></div>
+    <div id="interviewList"></div>
+
+    <button class="back" onclick="showPage('dashboard')">
+        Back to Dashboard
+    </button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
